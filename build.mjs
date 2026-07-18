@@ -16,6 +16,7 @@ const EXCLUDE = new Set([
   'dist', 'node_modules', '.git', '.github', '.claude',
   'package.json', 'package-lock.json', 'build.mjs',
   'game.manifest.json', 'AGENTS.md', '.gitignore', 'tests',
+  'playwright.config.js', 'playwright-report', 'test-results',
 ]);
 
 if (existsSync(DIST)) rmSync(DIST, { recursive: true, force: true });

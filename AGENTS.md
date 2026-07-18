@@ -92,7 +92,16 @@ introducing asymmetry.
 
 ## Tests
 
-`tests/` holds plain Node (`node --test`, no dependency) unit tests for the
-pure-logic modules (pathfinding, combat damage math, economy edge cases).
-Run with `npm test`. These don't cover rendering, input, or the AI — that's
-verified by playing the game.
+`npm test` runs two suites in sequence:
+
+- `npm run test:unit` — plain Node (`node --test`, no dependency) unit tests
+  for the pure-logic modules (pathfinding, combat damage math, economy edge
+  cases). These don't cover rendering, input, or the AI — that's verified by
+  playing the game.
+- `npm run test:e2e` — the portal contract's required Playwright smoke test
+  (`tests/smoke.spec.js`). It builds (`npm run build`), serves `dist/` under
+  the nested `/games/ironmarch/` path via `tests/serve.mjs` (mirroring how
+  the portal actually mounts every game — a root-served static server would
+  miss root-absolute asset path bugs), and asserts the page loads with a
+  `[data-game-root]` element and zero console errors. Needs
+  `npx playwright install chromium` once locally before it can run.

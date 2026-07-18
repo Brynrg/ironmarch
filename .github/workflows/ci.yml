@@ -15,12 +15,16 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
+          cache: "npm"
 
-      - name: Test
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Playwright browser
+        run: npx playwright install --with-deps chromium
+
+      - name: Test (unit + build + e2e smoke)
         run: npm test
-
-      - name: Build
-        run: npm run build
 
       - name: Verify dist/index.html exists
         run: test -f dist/index.html
